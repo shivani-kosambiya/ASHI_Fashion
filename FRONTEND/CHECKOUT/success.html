@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed – ASHI Fashion</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --gold: #b08d57;
+      --charcoal: #1a1a1a;
+      --cream: #faf8f5;
+      --warm-gray: #6b6b6b;
+      --font-display: 'Cormorant Garamond','Playfair Display',serif;
+      --font-body: 'DM Sans','Poppins',sans-serif;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .success-container {
+      max-width: 520px;
+      width: 100%;
+    }
+
+    .success-card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+      padding: 40px;
+      text-align: center;
+      animation: slideUp 0.6s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .success-emoji {
+      font-size: 70px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .success-card h1 {
+      font-family: var(--font-display);
+      font-size: 36px;
+      margin-bottom: 15px;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    .success-card p {
+      color: var(--warm-gray);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      font-size: 15px;
+    }
+
+    .order-info {
+      text-align: left;
+      margin: 30px 0;
+      padding: 24px;
+      background: #f9f5f2;
+      border-radius: 14px;
+      border-left: 4px solid var(--gold);
+    }
+
+    .order-info-item {
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .order-info-item:last-child {
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .order-info-label {
+      font-weight: 600;
+      color: var(--charcoal);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .order-info-value {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .continue-shopping-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 40px;
+      background: var(--charcoal);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 2px solid var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .continue-shopping-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--gold);
+      transition: left 0.3s ease;
+      z-index: 0;
+    }
+
+    .continue-shopping-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .continue-shopping-btn:hover::before {
+      left: 0;
+    }
+
+    .continue-shopping-btn:hover {
+      color: white;
+    }
+
+    .order-confirmation-badge {
+      display: inline-block;
+      padding: 10px 20px;
+      background: rgba(39, 174, 96, 0.1);
+      border: 1px solid #27ae60;
+      border-radius: 6px;
+      color: #27ae60;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 20px 0;
+      letter-spacing: 1px;
+    }
+
+    .order-confirmation-badge i {
+      margin-right: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .success-card {
+        padding: 30px 20px;
+      }
+
+      .success-card h1 {
+        font-size: 28px;
+      }
+
+      .success-emoji {
+        font-size: 50px;
+      }
+
+      .order-info {
+        padding: 16px;
+      }
+
+      .order-info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .continue-shopping-btn {
+        padding: 12px 30px;
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="success-container">
+    <div class="success-card">
+      <span class="success-emoji">🎉</span>
+      <h1>Order Confirmed!</h1>
+      <p>Your order has been placed successfully. Thank you for shopping with ASHI Fashion.</p>
+      
+      <div class="order-confirmation-badge">
+        <i class="fa fa-check-circle"></i>
+        ORDER CONFIRMED
+      </div>
+
+      <div class="order-info">
+        <div class="order-info-item">
+          <span class="order-info-label">Order ID</span>
+          <span class="order-info-value" id="orderId">-</span>
+        </div>
+        <div class="order-info-item">
+          <span class="order-info-label">Customer Name</span>
+          <span class="order-info-value" id="orderName">-</span>
+        </div>
+        <div class="order-info-item">
+          <span class="order-info-label">Total Amount</span>
+          <span class="order-info-value" id="orderTotal">-</span>
+        </div>
+        <div class="order-info-item">
+          <span class="order-info-label">Delivery City</span>
+          <span class="order-info-value" id="orderCity">-</span>
+        </div>
+      </div>
+
+      <a href="../WOMEN/index.html" class="continue-shopping-btn">
+        <span>BACK</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Load order data from sessionStorage
+    const orderData = JSON.parse(sessionStorage.getItem('lastOrder')) || {};
+    
+    // Populate order information
+    document.getElementById('orderId').innerText = orderData.orderId || '-';
+    document.getElementById('orderName').innerText = orderData.fullName || '-';
+    document.getElementById('orderTotal').innerText = orderData.total ? '₹' + orderData.total.toFixed(2) : '-';
+    document.getElementById('orderCity').innerText = orderData.city || '-';
+    
+    // Show warning if no order data
+    if (!orderData.orderId) {
+      const card = document.querySelector('.success-card');
+      const warning = document.createElement('div');
+      warning.style.cssText = 'background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 15px; margin-bottom: 20px; color: #856404; font-size: 13px;';
+      warning.innerHTML = '<i class="fa fa-info-circle"></i> No order data found. Please place an order first.';
+      card.insertBefore(warning, card.querySelector('.order-info'));
+    }
+  </script>
+</body>
+</html>

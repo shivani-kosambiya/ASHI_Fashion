@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* LOGO STYLES - AS PER WOMEN SECTION */
+        :root {
+            --charcoal: #1a1a1a;
+            --gold-dark: #8b6f4e;
+            --font-display: 'Cormorant Garamond', 'Playfair Display', serif;
+            --font-body: 'DM Sans', 'Poppins', sans-serif;
+            --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 38px;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1;
+            color: var(--charcoal);
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: transform 0.3s var(--transition-smooth);
+            display: inline-block;
+            text-decoration: none;
+            user-select: none;
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        .logo span {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 9px;
+            letter-spacing: 8px;
+            margin-top: 2px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+        }
+    </style>
+</head>
+<body style="margin:0; padding:0; background:transparent;">
+
+    <!-- LOGO HTML -->
+    <a href="/" class="logo" id="mainLogo">
+        ASHI <span>FASHION</span>
+    </a>
+
+    <script>
+        document.getElementById('mainLogo').addEventListener('click', function(e) {
+            // Check if we are in a subdirectory
+            const path = window.location.pathname;
+            if (path.includes('/MEN/') || path.includes('/WOMEN/') || path.includes('/BRIDAL/') || path.includes('/REGISTRATION/')) {
+                e.preventDefault();
+                window.top.location.href = '../index.html';
+            }
+        });
+    </script>
+</body>
+</html>

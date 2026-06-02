@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridal Wear - ASHI Fashion</title>
+  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="../CART/style.css">
+  <link rel="stylesheet" href="../FOOTER/style.css">
+  <link rel="stylesheet" href="../SIZE_GUIDE/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ANNOUNCEMENT MARQUEE BAR -->
+  <div class="announcement-bar">
+    <div class="marquee-track">
+      <span>Free Shipping on orders above 10,000+</span>
+      <span>10,000+ Happy Customers</span>
+      <span>New Bridal Collection 2026 Just Dropped</span>
+      <span>Easy Returns & Exchange</span>
+      <span>Video Call Shopping Available 24x7</span>
+      <span>Secure Payments | 100% Authentic</span>
+      <span>Free Shipping on orders above 10,000+</span>
+      <span>10,000+ Happy Customers</span>
+      <span>New Bridal Collection 2026 Just Dropped</span>
+      <span>Easy Returns & Exchange</span>
+      <span>Video Call Shopping Available 24x7</span>
+      <span>Secure Payments | 100% Authentic</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="top-bar">
+      <div class="top-left">
+        <a href="../WOMEN/index.html">WOMEN</a>
+        <a href="../MEN/index.html">MEN</a>
+        <a class="active">BRIDAL</a>
+        <a class="luxe">LUXE</a>
+        <a class="store"><i class="fa fa-store"></i> Find Store</a>
+      </div>
+
+      <!-- LOGO COMPONENT -->
+      <a href="../index.html" style="display: block; margin: 0 auto;">
+        <iframe src="../ASHI_LOGO/index.html"
+          style="width: 200px; height: 70px; border: none; overflow: hidden; display: block; pointer-events: none;"
+          scrolling="no"></iframe>
+      </a>
+
+      <!-- SEARCH-BAR -->
+      <div class="top-right">
+        <div class="search-box">
+          <i class="fa fa-search" id="searchIcon"></i>
+          <input type="text" id="searchInput" placeholder="Search...">
+        </div>
+
+        <!-- REGISTER SECTION -->
+        <div class="user-section">
+          <a href="../REGISTRATION/index.html" id="registerBtn" style="color:black; text-decoration:none;">
+            <i class="fa fa-user"></i>
+          </a>
+          <span id="userName" style="display:none; font-weight:600;"></span>
+        </div>
+
+        <!-- WISH LIST -->
+        <a href="../WISHLIST/index.html" class="wishlist-link" style="text-decoration:none; color:inherit;">
+          <div class="wishlist-box">
+            <i class="fa fa-heart" id="wishlistIcon"></i>
+            <span class="wishlist-count" id="wishlistCount">0</span>
+          </div>
+        </a>
+
+
+        <!-- CART BOX -->
+        <div class="cart-box">
+          <i class="fa fa-bag-shopping" id="cartIcon" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas"
+            style="cursor:pointer; color:black;"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </div>
+
+        <!-- LOGOUT BUTTON -->
+        <div class="logout" style="display:none;">
+          <button onclick="logout()"
+            style="padding:6px 12px; background:#1a1a2e; color:white; border:none; cursor:pointer; font-size:13px; border-radius:4px;">Logout</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CATEGORY-BAR -->
+    <div class="category-bar">
+      <a class="badge">NEW IN</a>
+      <a class="badge">SALE</a>
+      <a onclick="filterByCategory('wedding')">WEDDING CLOTHES</a>
+      <a onclick="filterByCategory('haldi')">HALDI CEREMONY</a>
+      <a onclick="filterByCategory('mehndi')">MEHNDI</a>
+      <a onclick="filterByCategory('engagement')">ENGAGEMENT</a>
+      <a onclick="filterByCategory('reception')">RECEPTION</a>
+      <a onclick="filterByCategory('sangeet')">SANGEET</a>
+      <a onclick="filterByCategory('dj')">DJ NIGHT</a>
+      <a onclick="filterByCategory('lehenga')">LEHENGAS</a>
+      <a onclick="filterByCategory('saree')">SAREES</a>
+      <a onclick="filterByCategory('jewellery')">JEWELLERY</a>
+    </div>
+  </header>
+
+  <!-- BRIDAL HERO -->
+  <section class="bridal-banner">
+    <div class="bridal-banner-text">
+      <p class="top">The Wedding Edit 2026</p>
+      <h1>ELEVATE <br><span>Your Special Day</span></h1>
+      <p class="desc">Discover premium bridal fashion spanning all your wedding ceremonies, meticulously crafted for the
+        modern Indian bride.</p>
+      <button onclick="location.href='#occasions'">SHOP THE COLLECTION</button>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust-section reveal" id="occasions">
+    <div class="trust">
+      <h2><span id="counter">0</span>+ Happy Brides</h2>
+      <p class="small-line">Making wedding dreams come true across India</p>
+    </div>
+    <div class="trust-bar">
+      <div class="trust-item">
+        <i class="fa-solid fa-star"></i> 4.9/5 Rating
+      </div>
+      <div class="divider"></div>
+      <div class="trust-item">
+        <i class="fa-solid fa-gem"></i> Premium Quality
+      </div>
+      <div class="divider"></div>
+      <div class="trust-item">
+        <i class="fa-solid fa-truck"></i> Fast Delivery
+      </div>
+      <div class="divider"></div>
+      <div class="trust-item">
+        <i class="fa-solid fa-video"></i> Video Consultations
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIDAL OCCASIONS -->
+  <section class="bridal-occasions">
+    <h2>Curated Wedding Events</h2>
+    <div class="occasion-grid">
+      <div class="occ-card" onclick="location.href='#'">
+        <img src="IMAGE/2.jpg" alt="Haldi Ceremony">
+        <div class="occ-overlay">
+          <p>Vibrant & Joyful</p>
+          <h3>Haldi</h3>
+          <button>Shop Haldi</button>
+        </div>
+      </div>
+      <div class="occ-card" onclick="location.href='#'">
+        <img src="IMAGE/3.jpg" alt="Mehndi">
+        <div class="occ-overlay">
+          <p>Playful Greens & Yellows</p>
+          <h3>Mehndi</h3>
+          <button>Shop Mehndi</button>
+        </div>
+      </div>
+      <div class="occ-card" onclick="location.href='#'">
+        <img src="IMAGE/4.jpg" alt="Sangeet">
+        <div class="occ-overlay">
+          <p>Dance the Night Away</p>
+          <h3>Sangeet</h3>
+          <button>Shop Sangeet</button>
+        </div>
+      </div>
+      <div class="occ-card" onclick="location.href='#'">
+        <img src="IMAGE/5.jpg" alt="Engagement">
+        <div class="occ-overlay">
+          <p>A new beginning</p>
+          <h3>Engagement</h3>
+          <button>Shop Engagement</button>
+        </div>
+      </div>
+      <div class="occ-card" onclick="location.href='#'">
+        <img src="IMAGE/6.jpg" alt="Wedding Clothes">
+        <div class="occ-overlay">
+          <p>The Grand Finale</p>
+          <h3>Wedding Clothes</h3>
+          <button>Shop Wedding</button>
+        </div>
+      </div>
+      <div class="occ-card" onclick="location.href='#'">
+        <img src="IMAGE/7.jpg" alt="Reception & DJ Night">
+        <div class="occ-overlay">
+          <p>Glamorous & Chic</p>
+          <h3>Reception & DJ Night</h3>
+          <button>Shop Party Wear</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIGGEST SAVINGS -->
+  <section class="biggest-savings">
+    <h2>Biggest Savings</h2>
+
+    <div class="product-controls">
+
+      <!-- Search -->
+      <input type="text" id="productSearch" placeholder="Search products...">
+
+      <!-- Sort -->
+      <select id="sort">
+        <option value="">Sort By</option>
+        <option value="low">Price Low → High</option>
+        <option value="high">Price High → Low</option>
+        <option value="az">Name A → Z</option>
+      </select>
+
+    </div>
+
+    <!-- PRODUCT TRACK  -->
+    <div class="slider-controls">
+      <button class="slider-btn prev" onclick="scrollSlider(-1, 'biggestSlider')"><i
+          class="fa fa-chevron-left"></i></button>
+
+      <div class="product-track" id="biggestSlider">
+        <p id="noProducts" style="display:none; text-align:center; margin-top:20px; font-weight:600;">
+          No products found
+        </p>
+        <div class="product-card" data-name="Red Bridal Lehenga" data-price="₹6997"
+          onclick="location.href='PRODUCT/index.html?id=1'">
+          <i class="fa fa-heart heart-icon" data-id="1"></i>
+          <img src="IMAGE/8.jpg">
+          <h4>Red Bridal Lehenga</h4>
+          <p class="price">₹36,997 <span>₹49,995</span> <b>30% OFF</b></p>
+        </div>
+        <div class="product-card" data-name="Gold Embroidered Saree" data-price="₹7996"
+          onclick="location.href='PRODUCT/index.html?id=2'">
+          <i class="fa fa-heart heart-icon" data-id="2"></i>
+          <img src="IMAGE/9.jpg">
+          <h4>Gold Embroidered Saree</h4>
+          <p class="price">₹7,996 <span>₹9,995</span> <b>20% OFF</b></p>
+        </div>
+        <div class="product-card" data-name="Bridal Jewellery Set" data-price="₹12400"
+          onclick="location.href='PRODUCT/index.html?id=3'">
+          <i class="fa fa-heart heart-icon" data-id="3"></i>
+          <img src="IMAGE/10.jpg">
+          <h4>DJ Night Wear for Bridal</h4>
+          <p class="price">₹12,400 <span>₹15,500</span> <b>20% OFF</b></p>
+        </div>
+        <div class="product-card" data-name="Haldi Outfit" data-price="₹11996"
+          onclick="location.href='PRODUCT/index.html?id=4'">
+          <i class="fa fa-heart heart-icon" data-id="4"></i>
+          <img src="IMAGE/11.jpg">
+          <h4>Haldi Function Saree Outfit</h4>
+          <p class="price">₹10,400 <span>₹12,500</span> <b>20% OFF</b></p>
+        </div>
+        <div class="product-card" data-name="Mehndi Dress" data-price="₹4059"
+          onclick="location.href='PRODUCT/index.html?id=5'">
+          <i class="fa fa-heart heart-icon" data-id="5"></i>
+          <img src="IMAGE/12.jpg">
+          <h4>Mehndi Function Dress</h4>
+          <p class="price">₹15,100 <span>₹16,500</span> <b>30% OFF</b></p>
+        </div>
+      </div>
+
+      <button class="slider-btn next" onclick="scrollSlider(1, 'biggestSlider')"><i
+          class="fa fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- TOP COLLECTION -->
+  <section class="top-collection">
+    <h2><br>Top Collection</h2>
+    <div class="collection-grid">
+      <div class="collection-card">
+        <img src="IMAGE/13.jpg">
+        <div class="overlay">
+          <h3>Engagement & Reception Outfits</h3>
+          <button>EXPLORE</button>
+        </div>
+      </div>
+      <div class="collection-card">
+        <img src="IMAGE/14.jpg">
+        <div class="overlay">
+          <h3>Wedding Clothes & Sarees</h3>
+          <button>EXPLORE</button>
+        </div>
+      </div>
+      <div class="collection-card">
+        <img src="IMAGE/15.jpg">
+        <div class="overlay">
+          <h3>Sangeet & DJ Night Party Wear</h3>
+          <button>EXPLORE</button>
+        </div>
+      </div>
+      <div class="collection-card">
+        <img src="IMAGE/16.jpg">
+        <div class="overlay">
+          <h3>Haldi & Mehndi Dresses</h3>
+          <button>EXPLORE</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO SHOPPING -->
+  <section class="video-shopping">
+    <img src="IMAGE/17.png" alt="Video Shopping">
+    <div class="video-content">
+      <h1>The Ultimate In-Store Experience <br> Via 24x7 Video Shopping</h1>
+      <p>Our Stylists On Call Can Speak English, Hindi, Gujarati & Marathi</p>
+      <button>START CALL NOW</button>
+    </div>
+  </section>
+
+  <!-- CUSTOMER FAVORITES -->
+  <section class="customer-favorites">
+    <h2>Customer Favorites - Now on SALE</h2>
+    <div class="slider-controls">
+      <button class="slider-btn prev" onclick="scrollSlider(-1, 'customerSlider')"><i
+          class="fa fa-chevron-left"></i></button>
+
+      <div class="customer-product" id="customerSlider">
+        <div class="customer-card">
+          <img src="IMAGE/18.jpg">
+          <h4>Red Bridal Lehenga with Heavy Embroidery</h4>
+          <p class="prices">₹15,930<span>₹17,700</span> <b>10% OFF</b></p>
+        </div>
+        <div class="customer-card">
+          <img src="IMAGE/19.jpg">
+          <h4>Gold Embroidered Wedding Saree</h4>
+          <p class="prices">₹17,996<span>₹19,995</span> <b>10% OFF</b></p>
+        </div>
+        <div class="customer-card">
+          <img src="IMAGE/20.jpg">
+          <h4>Pink Satin Bridesmaid Lehenga</h4>
+          <p class="prices">₹15,930<span>₹17,700</span> <b>10% OFF</b></p>
+        </div>
+        <div class="customer-card">
+          <img src="IMAGE/21.jpg">
+          <h4>Orange Chinon Indo Western Set</h4>
+          <p class="prices">₹17,996<span>₹19,995</span> <b>10% OFF</b></p>
+        </div>
+        <div class="customer-card">
+          <img src="IMAGE/22.jpg">
+          <h4>Yellow Khaddi Georgette Bandhani Saree</h4>
+          <p class="prices">₹11,696<span>₹12,995</span> <b>10% OFF</b></p>
+        </div>
+        <div class="customer-card">
+          <img src="IMAGE/23.jpg">
+          <h4>Beige Georgette Anarkali Suit</h4>
+          <p class="prices">₹15,750<span>₹17,500</span> <b>10% OFF</b></p>
+        </div>
+        <div class="customer-card">
+          <img src="IMAGE/24.jpg">
+          <h4>Bridal Jewellery Set with Pearls</h4>
+          <p class="prices">₹8,479<span>₹10,599</span> <b>20% OFF</b></p>
+        </div>
+      </div>
+
+
+      <button class="slider-btn next" onclick="scrollSlider(1, 'customerSlider')"><i
+          class="fa fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- EDITOR'S PICKS -->
+  <section class="editors-picks">
+    <h2>Editor's Picks</h2>
+    <div class="picks-container">
+
+      <!-- LEFT CARD -->
+      <div class="pick-card beige-card">
+        <div class="pick-text1">
+          <h3>Bridal Lehenga</h3>
+          <p>ON SALE</p>
+          <button>SHOP NOW</button>
+        </div>
+        <div class="pick-image1">
+          <img src="IMAGE/25.png" alt="">
+        </div>
+      </div>
+
+      <!-- RIGHT CARD -->
+      <div class="pick-card white-card">
+        <div class="pick-image2">
+          <img src="IMAGE/26.png" alt="">
+        </div>
+        <div class="pick-text2">
+          <h3>Wedding Jewellery</h3>
+          <p>ON SALE</p>
+          <button>SHOP NOW</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JEWELLERY-SALE -->
+  <section class="jewellery-sale">
+    <h2>Jewellery On SALE</h2>
+    <div class="slider-controls">
+      <button class="slider-btn prev" onclick="scrollSlider(-1, 'jewellerySlider')"><i
+          class="fa fa-chevron-left"></i></button>
+
+      <div class="jewellery-container" id="jewellerySlider">
+        <div class="jewellery-card">
+          <img src="IMAGE/27.jpg">
+          <h4>Gold Finish Necklace Set With Traditional Temple Motifs And Pink Simulated Stones</h4>
+          <p class="priceing">₹10,115<span>₹11,900</span> <b>15% OFF</b></p>
+        </div>
+        <div class="jewellery-card">
+          <img src="IMAGE/28.jpg">
+          <h4>Gold Finish Jhumka Earrings In Mix Metal With Floral Stud And Green and White Bead Tassels</h4>
+          <p class="priceing">₹9,860<span>₹11,600</span> <b>15% OFF</b></p>
+        </div>
+        <div class="jewellery-card">
+          <img src="IMAGE/29.jpg">
+          <h4>Gold Finish Choker Necklace Set In Mix Metal With Traditional Kundan Style</h4>
+          <p class="priceing">₹11,900<span>₹14,000</span> <b>15% OFF</b></p>
+        </div>
+        <div class="jewellery-card">
+          <img src="IMAGE/30.jpg">
+          <h4>Green Rhodium Plated Cz Diamond Necklace Set with Anti Tarnish Finish</h4>
+          <p class="priceing">₹17,996<span>₹19,995</span> <b>15% OFF</b></p>
+        </div>
+        <div class="jewellery-card">
+          <img src="IMAGE/31.jpg">
+          <h4>Gold Finish Necklace Set With Traditional Temple Motifs And Pink Simulated Stones</h4>
+          <p class="priceing">₹10,115<span>₹11,900</span> <b>15% OFF</b></p>
+        </div>
+        <div class="jewellery-card">
+          <img src="IMAGE/32.jpg">
+          <h4>Gold Finish Necklace Set With Intricate Traditional Temple Motifs</h4>
+          <p class="priceing">₹4,250<span>₹5,000</span> <b>15% OFF</b></p>
+        </div>
+        <div class="jewellery-card">
+          <img src="IMAGE/33.jpg">
+          <h4>Gold Finish Jhumka Earrings In Polki With White Simulated Pearls</h4>
+          <p class="priceing">₹8,479<span>₹10,599</span> <b>15% OFF</b></p>
+        </div>
+      </div>
+
+
+      <button class="slider-btn next" onclick="scrollSlider(1, 'jewellerySlider')"><i
+          class="fa fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- WEDDING ENERGY-->
+  <section class="wedding-energy">
+    <div class="wedding-text">
+      <p class="wedding-topline">Bridal Picks Under Budget</p>
+      <p class="smart">Big Wedding Energy, Smart Prices</p>
+      <a href="#" class="wedding-btn">SHOP NOW</a>
+    </div>
+    <div class="wedding-image">
+      <img src="IMAGE/34.jpg" class="w-img">
+    </div>
+  </section>
+
+  <!-- OFFCANVAS CART-->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Your Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body" id="cartItems">
+      <!-- Items will be injected here -->
+    </div>
+
+    <div class="cart-total-section" id="cartFooter">
+      <div class="total-row">
+        <span class="total-label">Subtotal</span>
+        <span class="total-amount" id="totalAmount">₹0</span>
+      </div>
+      <button class="checkout-btn" onclick="location.href='../CHECKOUT/index.html'">Checkout</button>
+    </div>
+  </div>
+
+
+
+  <!-- SHARED SIZE GUIDE BANNER -->
+  <div id="size-guide-placeholder"></div>
+
+  <!-- BRIDE REVIEWS -->
+  <section class="reviews-section">
+    <h2 class="section-title">What Our Brides Said</h2>
+    <p class="section-sub" style="color:#888;">Real stories from our beautiful brides</p>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"My dream lehenga came to life! The fitting was perfect and the intricate handcrafting
+          made me feel like royalty on my big day. Thank you ASHI Fashion!"</p>
+        <div class="reviewer">Megha Vora <span>— Surat | Verified Bride</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Ordered my reception gown from the Bridal Luxe collection. The fabric quality and the
+          shine under the lights was magical. Highly recommend for every bride!"</p>
+        <div class="reviewer">Ishani Shah <span>— Mumbai | Verified Bride</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The customer service was exceptional. They helped with my custom measurements and the
+          delivery was right on time. Truly a premium experience."</p>
+        <div class="reviewer">Riddhi Patel <span>— London | Verified Bride</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARED FOOTER PLACEHOLDER -->
+  <div id="footer-placeholder"></div>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa fa-chevron-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../CART/script.js"></script>
+  <script src="../FOOTER/footer.js"></script>
+  <script src="../SIZE_GUIDE/script.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

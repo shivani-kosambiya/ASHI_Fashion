@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Your Account – ASHI Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --gold: #b8860b;
+      --gold-dark: #8b6f4e;
+      --charcoal: #121212;
+      --cream: #faf9f6;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Poppins', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: #05040396;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .registration-card {
+      background: var(--cream);
+      width: 1000px;
+      max-width: 100%;
+      height: 650px;
+      display: flex;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+      animation: cardFadeIn 1s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* CARD LEFT: IMAGE */
+    .card-img-side {
+      flex: 0.9;
+      background: url('../REGISTRATION/IMAGE/2.jpg') no-repeat center center;
+      background-size: cover;
+      position: relative;
+    }
+
+    .card-img-side::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+    }
+
+    /* CARD RIGHT: FORM */
+    .card-form-side {
+      flex: 1.1;
+      padding: 50px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      color: #999;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .close-btn:hover {
+      color: var(--gold-dark);
+    }
+
+    /* LOGO IN CARD */
+    .card-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 56px;
+      color: var(--gold-dark);
+      letter-spacing: 12px;
+      text-transform: uppercase;
+      font-weight: 500;
+      line-height: 1;
+      margin-left: 12px;
+    }
+
+    .logo-divider {
+      width: 100px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+      margin: 8px 0;
+      position: relative;
+    }
+
+    .logo-divider::after {
+      content: "✦";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--gold-dark);
+      font-size: 12px;
+      background: var(--cream);
+      padding: 0 8px;
+    }
+
+    .reg-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .reg-header h2 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--charcoal);
+      font-weight: 500;
+    }
+
+    .reg-header p {
+      color: #888;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    .input-group i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #bbb;
+      font-size: 13px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px 15px 15px 45px;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      background: #fff;
+      font-family: inherit;
+      outline: none;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 5px 15px rgba(184, 134, 11, 0.05);
+    }
+
+    .submit-btn {
+      background: var(--charcoal);
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+      font-size: 12px;
+    }
+
+    .submit-btn:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+    }
+
+    .already-acc {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 12px;
+      color: #999;
+    }
+
+    .already-acc a {
+      color: var(--gold-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .registration-card {
+        height: auto;
+        flex-direction: column;
+        margin: 20px 0;
+      }
+
+      .card-img-side {
+        height: 250px;
+        flex: none;
+      }
+
+      .card-form-side {
+        padding: 40px 30px;
+      }
+      
+      .logo-text {
+        font-size: 42px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+      .card-form-side {
+        padding: 30px 20px;
+      }
+      .reg-header h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="registration-card">
+    <!-- LEFT SIDE: IMAGE -->
+    <div class="card-img-side"></div>
+
+    <!-- RIGHT SIDE: FORM -->
+    <div class="card-form-side">
+      <a href="../WOMEN/index.html" class="close-btn"><i class="fa fa-times"></i></a>
+
+      <!-- LOGO -->
+      <div class="card-logo">
+        <div class="logo-text">ASHI</div>
+        <div class="logo-divider"></div>
+      </div>
+
+      <div class="reg-header">
+        <h2>Join The Elite</h2>
+        <p>Become a member for exclusive updates.</p>
+      </div>
+
+      <form id="registrationForm">
+        <div class="input-row">
+          <div class="input-group">
+            <i class="fa fa-user"></i>
+            <input type="text" id="firstName" placeholder="First Name" required>
+          </div>
+          <div class="input-group">
+            <i class="fa fa-user"></i>
+            <input type="text" id="lastName" placeholder="Last Name" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-envelope"></i>
+          <input type="email" id="email" placeholder="Email Address" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-phone"></i>
+          <input type="tel" id="phone" placeholder="Phone Number" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-lock"></i>
+          <input type="password" id="password" placeholder="Password" required>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Create Account</button>
+      </form>
+
+      <div class="already-acc">
+        Already have an account? <a href="../LOGIN/index.html">Sign in</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:5001/api';
+
+    document.getElementById('registrationForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Creating Account...';
+      btn.disabled = true;
+
+      const fName = document.getElementById('firstName').value;
+      const lName = document.getElementById('lastName').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const response = await fetch(`${API_URL}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fullName: `${fName} ${lName}`,
+            email,
+            password
+          })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          btn.innerHTML = '<i class="fa fa-check"></i> Registration Successful! Redirecting...';
+          setTimeout(() => {
+            window.location.href = "../LOGIN/index.html";
+          }, 1500);
+        } else {
+          alert(data.message || 'Registration failed');
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Server is currently offline. Simulating registration...');
+        
+        // Fallback for demo if server not running
+        btn.innerHTML = '<i class="fa fa-check"></i> Registration Successful! Redirecting...';
+        setTimeout(() => {
+          window.location.href = "../LOGIN/index.html";
+        }, 1500);
+      }
+    });
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASHI Fashion</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../CART/style.css" />
+  <link rel="stylesheet" href="../FOOTER/style.css">
+  <link rel="stylesheet" href="../SIZE_GUIDE/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ANNOUNCEMENT MARQUEE BAR -->
+  <div class="announcement-bar">
+    <div class="marquee-track">
+      <span>Free Shipping on orders above 10,000+</span>
+      <span>10,000+ Happy Customers</span>
+      <span>New Eid Collection 2026 Just Dropped</span>
+      <span>Easy Returns & Exchange</span>
+      <span>Video Call Shopping Available 24x7</span>
+      <span>Secure Payments | 100% Authentic</span>
+      <span>Free Shipping on orders above 10,000+</span>
+      <span>10,000+ Happy Customers</span>
+      <span>New Eid Collection 2026 Just Dropped</span>
+      <span>Easy Returns & Exchange</span>
+      <span>Video Call Shopping Available 24x7</span>
+      <span>Secure Payments | 100% Authentic</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="top-bar">
+      <div class="top-left">
+        <a class="active">WOMEN</a>
+        <a href="../MEN/index.html">MEN</a>
+        <a href="../BRIDAL/index.html">BRIDAL</a>
+        <a class="luxe">LUXE</a>
+        <a class="store"><i class="fa fa-store"></i> Find Store</a>
+      </div>
+
+      <!-- LOGO COMPONENT -->
+      <a href="../index.html" style="display: block; margin: 0 auto;">
+        <iframe src="../ASHI_LOGO/index.html"
+          style="width: 200px; height: 70px; border: none; overflow: hidden; display: block; pointer-events: none;"
+          scrolling="no"></iframe>
+      </a>
+
+      <!-- SEARCH-BAR -->
+      <div class="top-right">
+        <div class="search-box">
+          <i class="fa fa-search" id="searchIcon"></i>
+          <input type="text" id="searchInput" placeholder="Search...">
+        </div>
+
+        <!-- REGISTER SECTION -->
+        <div class="user-section">
+          <a href="../REGISTRATION/index.html" id="registerBtn" style="color:black; text-decoration:none;">
+            <i class="fa fa-user"></i>
+          </a>
+          <span id="userName" style="display:none; font-weight:600;"></span>
+        </div>
+
+        <!-- WISH LIST -->
+        <a href="../WISHLIST/index.html" class="wishlist-link" style="text-decoration:none; color:inherit;">
+          <div class="wishlist-box">
+            <i class="fa fa-heart" id="wishlistIcon"></i>
+            <span class="wishlist-count" id="wishlistCount">0</span>
+          </div>
+        </a>
+
+
+        <!-- CART BOX -->
+        <div class="cart-box">
+          <i class="fa fa-bag-shopping" id="cartIcon" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas"
+            style="cursor:pointer; color:black;"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </div>
+
+        <!-- LOGOUT BUTTON -->
+        <div class="logout" style="display:none;">
+          <button onclick="logout()"
+            style="padding:6px 12px; background:#1a1a2e; color:white; border:none; cursor:pointer; font-size:13px; border-radius:4px;">Logout</button>
+        </div>
+
+      </div>
+    </div>
+    </div>
+    
+    <!-- CATEGORY-BAR -->
+    <div class="category-bar">
+      <a class="badge">NEW IN</a>
+      <a class="badge">SALE</a>
+      <a onclick="filterByCategory('eid')">EID STORE</a>
+      <a onclick="filterByCategory('saree')">SAREE</a>
+      <a onclick="filterByCategory('salwar')">SALWAR KAMEEZ</a>
+      <a onclick="filterByCategory('lehenga')">LEHENGAS</a>
+      <a onclick="filterByCategory('indo')">INDO WESTERN</a>
+      <a class="dark">MEN</a>
+      <a>BRIDAL</a>
+      <a>CO-ORDS</a>
+      <a>BLOUSE</a>
+      <a>JEWELLERY</a>
+      <a>BESTSELLERS</a>
+      <a>WEDDING</a>
+      <a>COLLECTION</a>
+    </div>
+  </header>
+
+  <!-- TRUST -->
+  <section class="trust-section reveal">
+    <div class="trust">
+      <h2><span id="counter">0</span>+ Happy Customers</h2>
+      <p class="small-line">10,000+ orders delivered successfully</p>
+      <p>Trusted across India</p>
+    </div>
+    <div class="trust-bar">
+      <div class="trust-item">
+        <i class="fa-solid fa-star"></i> 4.8/5 Rating
+      </div>
+      <div class="divider"></div>
+      <div class="trust-item">
+        <i class="fa-solid fa-truck"></i> Fast Delivery
+      </div>
+      <div class="divider"></div>
+      <div class="trust-item">
+        <i class="fa-solid fa-rotate-left"></i> Easy Returns
+      </div>
+      <div class="divider"></div>
+      <div class="trust-item">
+        <i class="fa-solid fa-lock"></i> Secure Payments
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-topline">Luxury Ethnic Wear Collection</p>
+      <p class="hero-badge">✦ New Collection 2026</p>
+      <p class="offer">Free Shipping on orders above ₹999</p>
+      <h1>ELEVATE <br><span>Your Style!</span></h1>
+      <p>Discover premium fashion that defines your personality.</p>
+      <a href="#" class="hero-btn">SHOP NOW</a>
+    </div>
+
+    <!-- HERO RIGHT SLIDER -->
+    <div class="hero-slider">
+      <img src="IMAGE/1.jpg" class="slide active">
+      <img src="IMAGE/2.jpg" class="slide">
+      <img src="IMAGE/3.jpg" class="slide">
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products">
+    <div class="card">
+      <img src="IMAGE/4.jpg" alt="product">
+      <div class="overlay">
+        <h3>Saree On Sale</h3>
+        <h4>Upto 50%</h4>
+        <button>ON SALE</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="IMAGE/5.jpg" />
+      <div class="overlay">
+        <h3>Indo Western On Sale</h3>
+        <h4>Upto 50%</h4>
+        <button>ON SALE</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="IMAGE/6.jpg" />
+      <div class="overlay">
+        <h3>Suits On Sale</h3>
+        <h4>Upto 50%</h4>
+        <button>ON SALE</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="IMAGE/7.jpg" />
+      <div class="overlay">
+        <h3>Lehenga Sale</h3>
+        <h4>Upto 40%</h4>
+        <button>ON SALE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP THE LOOK-->
+  <section class="look-section">
+    <h2>Shop The Look</h2>
+    <div class="look-container">
+      <div class="look-track">
+        <div class="look-item">
+          <video src="VIDEO/1.mp4" muted loop playsinline disablePictureInPicture disableRemotePlayback></video>
+        </div>
+        <div class="look-item">
+          <video src="VIDEO/2.mp4" muted loop playsinline disablePictureInPicture disableRemotePlayback></video>
+        </div>
+        <div class="look-item">
+          <video src="VIDEO/3.mp4" muted loop playsinline disablePictureInPicture disableRemotePlayback></video>
+        </div>
+        <div class="look-item active">
+          <video src="VIDEO/4.mp4" muted loop playsinline disablePictureInPicture disableRemotePlayback></video>
+        </div>
+        <div class="look-item">
+          <video src="VIDEO/5.mp4" muted loop playsinline disablePictureInPicture disableRemotePlayback></video>
+        </div>
+        <div class="look-item">
+          <video src="VIDEO/6.mp4" muted loop playsinline disablePictureInPicture disableRemotePlayback></video>
+        </div>
+        <div class="look-item">
+          <video src="VIDEO/7.mp4" muted loop playsinline disablePictureInPicture disableRemotePlayback></video>
+        </div>
+
+      </div>
+      <button class="arrow left">&#10094;</button>
+      <button class="arrow right">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- BIGGEST SAVINGS -->
+  <section class="biggest-savings">
+    <h2>Biggest Savings</h2>
+
+    <div class="product-controls">
+
+      <!-- Search -->
+      <input type="text" id="productSearch" placeholder="Search products...">
+
+      <!-- Sort -->
+      <select id="sort">
+        <option value="">Sort By</option>
+        <option value="low">Price Low → High</option>
+        <option value="high">Price High → Low</option>
+        <option value="az">Name A → Z</option>
+      </select>
+
+    </div>
+
+    <!-- PRODUCT TRACK  -->
+    <div class="slider-controls">
+      <button class="slider-btn prev" onclick="scrollSlider(-1, 'biggestSlider')"><i
+          class="fa fa-chevron-left"></i></button>
+
+      <div class="product-track" id="biggestSlider">
+        <p id="noProducts" style="display:none; text-align:center; margin-top:20px; font-weight:600;">
+          No products found
+        </p>
+        <div class="product-card" data-name="Sky Blue Chikankari Saree" data-price="₹6997"
+          onclick="location.href='PRODUCT/index.html?id=1'">
+          <i class="fa fa-heart heart-icon" data-id="1"></i>
+          <img src="IMAGE/8.jpg">
+          <h4>Sky Blue Chikankari Saree</h4>
+          <p class="price">₹6,997 <span>₹9,995</span> <b>30% OFF</b></p>
+        </div>
+        <div class="product-card" data-name="Pista Green Silk Saree" data-price="₹7996"
+          onclick="location.href='PRODUCT/index.html?id=2'">
+          <i class="fa fa-heart heart-icon" data-id="2"></i>
+          <img src="IMAGE/9.jpg">
+          <h4>Pista Green Silk Saree</h4>
+          <p class="price">₹7,996 <span>₹9,995</span> <b>20% OFF</b></p>
+        </div>
+        <div class="product-card" data-name="Cherry Red Silk Saree" data-price="₹12400"
+          onclick="location.href='PRODUCT/index.html?id=3'">
+          <i class="fa fa-heart heart-icon" data-id="3"></i>
+          <img src="IMAGE/10.png">
+          <h4>Cherry Red Silk Saree</h4>
+          <p class="price">₹12,400 <span>₹15,500</span> <b>20% OFF</b></p>
+        </div>
+        <div class="product-card" data-name="Navy Blue Silk Saree" data-price="₹11996"
+          onclick="location.href='PRODUCT/index.html?id=4'">
+          <i class="fa fa-heart heart-icon" data-id="4"></i>
+          <img src="IMAGE/11.jpg">
+          <h4>Navy Blue Silk Saree</h4>
+          <p class="price">₹11,996 <span>₹14,995</span> <b>20% OFF</b></p>
+        </div>
+        <div class="product-card" data-name="Pink Silk Saree" data-price="₹4059"
+          onclick="location.href='PRODUCT/index.html?id=5'">
+          <i class="fa fa-heart heart-icon" data-id="5"></i>
+          <img src="IMAGE/12.jpg">
+          <h4>Pink Silk Saree</h4>
+          <p class="price">₹4,059 <span>₹5,799</span> <b>30% OFF</b></p>
+        </div>
+      </div>
+
+      <button class="slider-btn next" onclick="scrollSlider(1, 'biggestSlider')"><i
+          class="fa fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- TOP COLLECTION -->
+  <section class="top-collection">
+    <h2><br>Top Collection</h2>
+    <div class="collection-grid">
+      <div class="collection-card">
+        <img src="IMAGE/13.jpg">
+        <div class="overlay">
+          <h3>Embroidered Saree Styles</h3>
+          <button>ON SALE</button>
+        </div>
+      </div>
+      <div class="collection-card">
+        <img src="IMAGE/14.jpg">
+        <div class="overlay">
+          <h3>Palazzo Suits Edit</h3>
+          <button>ON SALE</button>
+        </div>
+      </div>
+      <div class="collection-card">
+        <img src="IMAGE/15.jpg">
+        <div class="overlay">
+          <h3>Indo Western Wear</h3>
+          <button>ON SALE</button>
+        </div>
+      </div>
+      <div class="collection-card">
+        <img src="IMAGE/16.jpg">
+        <div class="overlay">
+          <h3>Heritage Woven Sarees</h3>
+          <button>ON SALE</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO SHOPPING -->
+  <section class="video-shopping">
+    <img src="IMAGE/17.png" alt="Video Shopping">
+    <div class="video-content">
+      <h1>The Ultimate In-Store Experience <br> Via 24x7 Video Shopping</h1>
+      <p>Our Stylists On Call Can Speak English, Hindi, Gujarati & Marathi</p>
+      <button>START CALL NOW</button>
+    </div>
+  </section>
+
+  <!-- CUSTOMER FAVORITES -->
+  <section class="customer-favorites">
+    <h2>Customer Favorites - Now on SALE</h2>
+    <div class="slider-controls">
+      <button class="slider-btn prev" onclick="scrollSlider(-1, 'customerSlider')"><i
+          class="fa fa-chevron-left"></i></button>
+      <div class="customer-product" id="customerSlider">
+        <a href="PRODUCT/index.html?id=201" style="text-decoration:none; color:inherit;">
+          <div class="customer-card">
+            <img src="IMAGE/18.jpg">
+            <h4>Pashmina Kurta Pant Set for Women</h4>
+            <p class="prices">₹4,059<span>₹5,799</span> <b>30% OFF</b></p>
+          </div>
+        </a>
+        <a href="PRODUCT/index.html?id=202" style="text-decoration:none; color:inherit;">
+          <div class="customer-card">
+            <img src="IMAGE/19.jpg">
+            <h4>Pista Green Womens Kurta Pant Set</h4>
+            <p class="prices">₹5,099<span>₹5,999</span> <b>15% OFF</b></p>
+          </div>
+        </a>
+        <a href="PRODUCT/index.html?id=203" style="text-decoration:none; color:inherit;">
+          <div class="customer-card">
+            <img src="IMAGE/20.jpg">
+            <h4>Pink Satin Bridesmaid Lehenga With Hand Dyed Chevron Print Choli</h4>
+            <p class="prices">₹15,930<span>₹17,700</span> <b>10% OFF</b></p>
+          </div>
+        </a>
+        <a href="PRODUCT/index.html?id=204" style="text-decoration:none; color:inherit;">
+          <div class="customer-card">
+            <img src="IMAGE/21.jpg">
+            <h4>Orange Chinon Indo Western Set With Zardosi Work</h4>
+            <p class="prices">₹17,996<span>₹19,995</span> <b>10% OFF</b></p>
+          </div>
+        </a>
+        <a href="PRODUCT/index.html?id=205" style="text-decoration:none; color:inherit;">
+          <div class="customer-card">
+            <img src="IMAGE/22.jpg">
+            <h4>Yellow Khaddi Georgette Bandhani Weave Cutdana Ready To Wear Saree</h4>
+            <p class="prices">₹11,696<span>₹12,995</span> <b>10% OFF</b></p>
+          </div>
+        </a>
+        <a href="PRODUCT/index.html?id=206" style="text-decoration:none; color:inherit;">
+          <div class="customer-card">
+            <img src="IMAGE/23.jpg">
+            <h4>Beige Georgette Anarkali Suit With Sequins And Thread Embroidery</h4>
+            <p class="prices">₹15,750<span>₹17,500</span> <b>10% OFF</b></p>
+          </div>
+        </a>
+        <a href="PRODUCT/index.html?id=207" style="text-decoration:none; color:inherit;">
+          <div class="customer-card">
+            <img src="IMAGE/24.jpg">
+            <h4>Multicolour Silk Kurta Set For Women With Artistic Brushstroke Print</h4>
+            <p class="prices">₹8,479<span>₹10,599</span> <b>20% OFF</b></p>
+          </div>
+        </a>
+      </div>
+      <button class="slider-btn next" onclick="scrollSlider(1, 'customerSlider')"><i
+          class="fa fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- EDITOR'S PICKS -->
+  <section class="editors-picks">
+    <h2>Editor's Picks</h2>
+    <div class="picks-container">
+
+      <!-- LEFT CARD -->
+      <div class="pick-card beige-card">
+        <div class="pick-text1">
+          <h3>Trendy Blouse</h3>
+          <p>ON SALE</p>
+          <button>SHOP NOW</button>
+        </div>
+        <div class="pick-image1">
+          <img src="IMAGE/25.png" alt="">
+        </div>
+      </div>
+
+      <!-- RIGHT CARD -->
+      <div class="pick-card white-card">
+        <div class="pick-image2">
+          <img src="IMAGE/26.png" alt="">
+        </div>
+        <div class="pick-text2">
+          <h3>Indo Fusion Fits</h3>
+          <p>ON SALE</p>
+          <button>SHOP NOW</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JEWELLERY-SALE -->
+  <section class="jewellery-sale">
+    <h2>Jewellery On SALE</h2>
+    <div class="slider-controls">
+      <button class="slider-btn prev" onclick="scrollSlider(-1)"><i class="fa fa-chevron-left"></i></button>
+      <div class="jewellery-container" id="jewellerySlider">
+        <a href="PRODUCT/index.html?id=101" style="text-decoration:none; color:inherit;">
+          <div class="jewellery-card">
+            <img src="IMAGE/27.png">
+            <h4>Gold Finish Necklace Set With Traditional Temple Motifs And Pink Simulated Stones</h4>
+            <div class="jeweller-dots"><span class="j-dot"></span></div>
+            <p class="priceing">₹10,115<span>₹11,900</span> <b>15% OFF</b></p>
+          </div>
+        </a>
+        <a href="PRODUCT/index.html?id=102" style="text-decoration:none; color:inherit;">
+          <div class="jewellery-card">
+            <img src="IMAGE/28.jpg">
+            <h4>Gold Finish Jhumka Earrings In Mix Metal With Floral Stud And Green and White Bead Tassels</h4>
+            <div class="jeweller-dots"><span class="j-dot"></span></div>
+            <p class="priceing">₹9,860<span>₹11,600</span> <b>15% OFF</b></p>
+          </div>
+        </a>
+        <a href="PRODUCT/index.html?id=104" style="text-decoration:none; color:inherit;">
+          <div class="jewellery-card">
+            <img src="IMAGE/29.jpg">
+            <h4>Gold Finish Choker Necklace Set In Mix Metal With Traditional Kundan Style</h4>
+            <div class="jeweller-dots"><span class="j-dot"></span></div>
+            <p class="priceing">₹11,900<span>₹14,000</span> <b>15% OFF</b></p>
+          </div>
+        </a>
+        <a href="PRODUCT/index.html?id=103" style="text-decoration:none; color:inherit;">
+          <div class="jewellery-card">
+            <img src="IMAGE/30.png">
+            <h4>Green Rhodium Plated Cz Diamond Necklace Set with Anti Tarnish Finish</h4>
+            <div class="jeweller-dots"><span class="j-dot"></span></div>
+            <p class="priceing">₹17,996<span>₹19,995</span> <b>15% OFF</b></p>
+          </div>
+        </a>
+        <a href="PRODUCT/index.html?id=105" style="text-decoration:none; color:inherit;">
+          <div class="jewellery-card">
+            <img src="IMAGE/31.png">
+            <h4>Gold Finish Necklace Set With Traditional Temple Motifs And Pink Simulated Stones</h4>
+            <div class="jeweller-dots"><span class="j-dot"></span></div>
+            <p class="priceing">₹10,115<span>₹11,900</span> <b>15% OFF</b></p>
+          </div>
+        </a>
+        <a href="PRODUCT/index.html?id=106" style="text-decoration:none; color:inherit;">
+          <div class="jewellery-card">
+            <img src="IMAGE/32.jpg">
+            <h4>Gold Finish Necklace Set With Intricate Traditional Temple Motifs</h4>
+            <div class="jeweller-dots"><span class="j-dot"></span></div>
+            <p class="priceing">₹4,250<span>₹5,000</span> <b>15% OFF</b></p>
+          </div>
+        </a>
+        <a href="PRODUCT/index.html?id=107" style="text-decoration:none; color:inherit;">
+          <div class="jewellery-card">
+            <img src="IMAGE/33.png">
+            <h4>Gold Finish Jhumka Earrings In Polki With White Simulated Pearls</h4>
+            <div class="jeweller-dots"><span class="j-dot"></span></div>
+            <p class="priceing">₹8,479<span>₹10,599</span> <b>15% OFF</b></p>
+          </div>
+        </a>
+      </div>
+      <button class="slider-btn next" onclick="scrollSlider(1)"><i class="fa fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- WEDDING ENERGY-->
+  <section class="wedding-energy">
+    <div class="wedding-text">
+      <p class="wedding-topline">Wedding Guest Picks Under Budget</p>
+      <p class="smart">Big Wedding Energy, Smart Prices</p>
+      <a href="#" class="wedding-btn">SHOP NOW</a>
+    </div>
+    <div class="wedding-image">
+      <img src="IMAGE/34.jpg" class="w-img">
+    </div>
+  </section>
+
+  <!-- OCCASION STRIP -->
+  <section class="occasion-strip">
+    <h3>Shop By Occasion</h3>
+    <div class="occasion-tabs">
+      <div class="occ-tab active" onclick="setOccasion(this,'all')">All Occasions</div>
+      <div class="occ-tab" onclick="setOccasion(this,'wedding')">💍 Wedding</div>
+      <div class="occ-tab" onclick="setOccasion(this,'sangeet')">🎶 Sangeet</div>
+      <div class="occ-tab" onclick="setOccasion(this,'haldi')">🌿 Haldi</div>
+      <div class="occ-tab" onclick="setOccasion(this,'reception')">🥂 Reception</div>
+      <div class="occ-tab" onclick="setOccasion(this,'festival')">🪔 Festival</div>
+      <div class="occ-tab" onclick="setOccasion(this,'casual')">👗 Casual</div>
+      <div class="occ-tab" onclick="setOccasion(this,'party')">🎉 Party Wear</div>
+    </div>
+  </section>
+
+  <!-- STYLE GUIDE -->
+  <section class="style-guide">
+    <h2 class="section-title">Women's Style Guide</h2>
+    <p class="section-sub">Dress right for every occasion</p>
+    <div class="guide-cards">
+      <div class="guide-card">
+        <div class="guide-icon">💍</div>
+        <h4>Wedding & Reception</h4>
+        <p>Make a royal statement on the most important day of your life.</p>
+        <ul class="guide-list">
+          <li>Heavy embroidered Lehengas</li>
+          <li>Silk Sarees with zari border</li>
+          <li>Anarkali with dupatta</li>
+          <li>Gold & Zardosi work</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <div class="guide-icon">🎶</div>
+        <h4>Sangeet & Mehendi</h4>
+        <p>Light, colorful & comfortable for festive dance nights.</p>
+        <ul class="guide-list">
+          <li>Floral printed Salwar sets</li>
+          <li>Thread work Kurta sets</li>
+          <li>Pastel Palazzo suits</li>
+          <li>Indo-western fusion sets</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <div class="guide-icon">🪔</div>
+        <h4>Festivals & Casual Events</h4>
+        <p>Festive and comfortable for celebrations and rituals.</p>
+        <ul class="guide-list">
+          <li>Cotton & linen kurtas</li>
+          <li>Printed sarees</li>
+          <li>Resham embroidered sets</li>
+          <li>Lightweight chiffon suits</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP BY FABRIC -->
+  <section class="fabric-section">
+    <h2 class="section-title">Shop By Fabric</h2>
+    <p class="section-sub">Premium materials for maximum comfort & elegance</p>
+    <div class="fabric-grid">
+      <div class="fabric-card">
+        <div class="fabric-swatch" style="background:linear-gradient(135deg,#f5e6c8,#c8a862);"></div>
+        <div class="fab-name">Pure Silk</div>
+        <div class="fab-desc">Royal & Luxurious</div>
+      </div>
+      <div class="fabric-card">
+        <div class="fabric-swatch" style="background:linear-gradient(135deg,#e8e8e8,#c0c0c0);"></div>
+        <div class="fab-name">Pashmina</div>
+        <div class="fab-desc">Soft & Warm</div>
+      </div>
+      <div class="fabric-card">
+        <div class="fabric-swatch" style="background:linear-gradient(135deg,#f0ede5,#d5cfc3);"></div>
+        <div class="fab-name">Cotton</div>
+        <div class="fab-desc">Breathable & Cool</div>
+      </div>
+      <div class="fabric-card">
+        <div class="fabric-swatch" style="background:linear-gradient(135deg,#f5e0e8,#e0b8c8);"></div>
+        <div class="fab-name">Georgette</div>
+        <div class="fab-desc">Flowy & Elegant</div>
+      </div>
+      <div class="fabric-card">
+        <div class="fabric-swatch" style="background:linear-gradient(135deg,#dde8f0,#b0c8dc);"></div>
+        <div class="fab-name">Chiffon</div>
+        <div class="fab-desc">Light & Graceful</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FESTIVE SEASON PICKS -->
+  <section class="festive-picks">
+    <h2>Festive Season Picks</h2>
+    <p class="sub">Perfect for Diwali, Eid, Navratri & more</p>
+    <div class="festive-grid">
+      <div class="festive-card">
+        <div class="festive-tag">🪔 DIWALI PICK</div>
+        <img src="IMAGE/35.jpg" alt="Festive">
+        <div class="festive-info">
+          <h4>Diwali Speacial Saree</h4>
+          <div class="festive-price">₹6,997 <span class="old">₹9,995</span></div>
+        </div>
+      </div>
+      <div class="festive-card">
+        <div class="festive-tag" style="background:#1a7a3a;">🌙 EID SPECIAL</div>
+        <img src="IMAGE/36.jpg" alt="Festive">
+        <div class="festive-info">
+          <h4>Eid Speacial Kurta</h4>
+          <div class="festive-price">₹7,996 <span class="old">₹9,995</span></div>
+        </div>
+      </div>
+      <div class="festive-card">
+        <div class="festive-tag" style="background:#c0392b;">❤️ WEDDING SEASON</div>
+        <img src="IMAGE/37.jpg" alt="Wedding">
+        <div class="festive-info">
+          <h4>Wedding Wear Lehenga</h4>
+          <div class="festive-price">₹12,400 <span class="old">₹15,500</span></div>
+        </div>
+      </div>
+      <div class="festive-card">
+        <div class="festive-tag" style="background:#7b4f9e;">🎶 SANGEET NIGHT</div>
+        <img src="IMAGE/38.jpg" alt="Sangeet">
+        <div class="festive-info">
+          <h4>Sangeet Night Lehenga</h4>
+          <div class="festive-price">₹4,059 <span class="old">₹5,799</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARED SIZE GUIDE BANNER -->
+  <div id="size-guide-placeholder"></div>
+
+
+  <!-- CUSTOMER REVIEWS -->
+  <section class="reviews-section">
+    <h2 class="section-title">What Our Customers Are Saying</h2>
+    <p class="section-sub" style="color:#888;">Real reviews from real customers</p>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Wore the Sky Blue Chikankari Saree to my sister's wedding — got compliments all night.
+          The fabric quality is outstanding and the draping was perfect!"</p>
+        <div class="reviewer">Priya Mehta <span>— Mumbai | Verified Buyer</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The Navy Blue Silk Saree was exactly as shown. Zari work is beautiful and the delivery
+          was on time. ASHI Fashion is now my go-to for ethnic wear."</p>
+        <div class="reviewer">Anjali Sharma <span>— Delhi | Verified Buyer</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">"Ordered the Lehenga set for my reception. Absolutely loved it. Would definitely
+          recommend to anyone looking for premium ethnic womenswear."</p>
+        <div class="reviewer">Kavita Patel <span>— Ahmedabad | Verified Buyer</span></div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- OFFCANVAS CART-->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Your Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body" id="cartItems">
+      <!-- Items will be injected here -->
+    </div>
+
+    <div class="cart-total-section" id="cartFooter">
+      <div class="total-row">
+        <span class="total-label">Subtotal</span>
+        <span class="total-amount" id="totalAmount">₹0</span>
+      </div>
+      <button class="checkout-btn" onclick="location.href='../CHECKOUT/index.html'">Checkout</button>
+    </div>
+  </div>
+
+  <!-- SHARED FOOTER PLACEHOLDER -->
+  <div id="footer-placeholder"></div>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa fa-chevron-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../CART/script.js?v=2"></script>
+  <script src="../FOOTER/footer.js"></script>
+  <script src="../SIZE_GUIDE/script.js"></script>
+  <script src="script.js?v=2"></script>
+</body>
+
+</html>

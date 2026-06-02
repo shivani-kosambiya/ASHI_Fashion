@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – ASHI Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --gold: #b8860b;
+      --gold-dark: #8b6f4e;
+      --charcoal: #121212;
+      --cream: #faf9f6;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Poppins', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: #05040396;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      background: var(--cream);
+      width: 1000px;
+      max-width: 100%;
+      height: 600px;
+      display: flex;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+      animation: cardFadeIn 1s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card-img-side {
+      flex: 0.9;
+      background: url('../REGISTRATION/IMAGE/2.jpg') no-repeat center center;
+      background-size: cover;
+      position: relative;
+    }
+
+    .card-form-side {
+      flex: 1.1;
+      padding: 50px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      color: #999;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .card-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 56px;
+      color: var(--gold-dark);
+      letter-spacing: 12px;
+      text-transform: uppercase;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .reg-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .reg-header h2 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--charcoal);
+    }
+
+    form {
+      display: grid;
+      gap: 20px;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    .input-group i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #bbb;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px 15px 15px 45px;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+    }
+
+    .submit-btn {
+      background: var(--charcoal);
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .submit-btn:hover {
+      background: var(--gold-dark);
+    }
+
+    .switch-acc {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 13px;
+      color: #999;
+    }
+
+    .switch-acc a {
+      color: var(--gold-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .login-card {
+        height: auto;
+        flex-direction: column;
+        margin: 20px 0;
+      }
+
+      .card-img-side {
+        height: 250px;
+        flex: none;
+      }
+
+      .card-form-side {
+        padding: 40px 30px;
+      }
+
+      .logo-text {
+        font-size: 42px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card-form-side {
+        padding: 30px 20px;
+      }
+
+      .reg-header h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-card">
+    <div class="card-img-side"></div>
+    <div class="card-form-side">
+      <a href="../WOMEN/index.html" class="close-btn"><i class="fa fa-times"></i></a>
+      <div class="card-logo">
+        <div class="logo-text">ASHI</div>
+      </div>
+      <div class="reg-header">
+        <h2>Welcome Back</h2>
+        <p>Sign in to your exclusive account</p>
+      </div>
+      <form id="loginForm">
+        <div class="input-group">
+          <i class="fa fa-envelope"></i>
+          <input type="email" id="email" placeholder="Email Address" required>
+        </div>
+        <div class="input-group">
+          <i class="fa fa-lock"></i>
+          <input type="password" id="password" placeholder="Password" required>
+        </div>
+        <div style="text-align: right; margin-top: -10px;">
+          <a href="#" id="forgotBtn" style="color: var(--gold-dark); text-decoration: none; font-size: 13px; font-weight: 600;">Forgot Password?</a>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">Sign In</button>
+      </form>
+      <div class="switch-acc" id="switchAcc">
+        Don't have an account? <a href="../REGISTRATION/index.html">Create One</a>
+      </div>
+
+      <!-- Forgot Password Form -->
+      <form id="forgotForm" style="display: none; gap: 20px;">
+        <p style="font-size: 14px; color: #666; margin-bottom: 5px; text-align: center;">Enter your email or phone number to receive a reset link.</p>
+        <div class="input-group">
+          <i class="fa fa-user"></i>
+          <input type="text" id="forgotContact" placeholder="Email Address or Phone Number" required>
+        </div>
+        <button type="submit" class="submit-btn" id="forgotSubmitBtn">Send Reset Link</button>
+        <div style="text-align: center; margin-top: 10px;">
+          <a href="#" id="backToLoginBtn" style="color: var(--gold-dark); text-decoration: none; font-size: 13px; font-weight: 600;"><i class="fa fa-arrow-left"></i> Back to Login</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:5001/api';
+
+    document.getElementById('loginForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Authenticating...';
+      btn.disabled = true;
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const response = await fetch(`${API_URL}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          localStorage.setItem('userName', data.user.fullName.split(' ')[0]);
+          localStorage.setItem('userEmail', email);
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('isLoggedIn', 'true');
+          
+          btn.innerHTML = '<i class="fa fa-check"></i> Welcome back!';
+          setTimeout(() => {
+            window.location.href = "../WOMEN/index.html";
+          }, 1500);
+        } else {
+          alert(data.message || 'Login failed');
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Server is offline. Simulating login...');
+        
+        // Extract name from email for offline demo
+        let fakeName = email.split('@')[0];
+        fakeName = fakeName.charAt(0).toUpperCase() + fakeName.slice(1);
+        
+        localStorage.setItem('userName', fakeName);
+        localStorage.setItem('isLoggedIn', 'true');
+        window.location.href = "../WOMEN/index.html";
+      }
+    });
+
+    // Forgot Password Logic
+    const loginForm = document.getElementById('loginForm');
+    const forgotForm = document.getElementById('forgotForm');
+    const forgotBtn = document.getElementById('forgotBtn');
+    const backToLoginBtn = document.getElementById('backToLoginBtn');
+    const switchAcc = document.getElementById('switchAcc');
+    const regHeader = document.querySelector('.reg-header');
+
+    // Add OTP and Reset Password Forms Dynamically
+    const cardFormSide = document.querySelector('.card-form-side');
+    
+    // OTP Form
+    const otpForm = document.createElement('form');
+    otpForm.id = 'otpForm';
+    otpForm.style.display = 'none';
+    otpForm.style.gap = '20px';
+    otpForm.innerHTML = `
+        <p style="font-size: 14px; color: #666; text-align: center;">Enter the 4-digit OTP sent to your device.<br><b>Hint: Use 1234 for testing</b></p>
+        <div style="display: flex; justify-content: center; gap: 10px; margin: 10px 0;">
+            <input type="text" maxlength="1" class="otp-input" style="width: 50px; height: 60px; text-align: center; font-size: 24px; padding: 0;">
+            <input type="text" maxlength="1" class="otp-input" style="width: 50px; height: 60px; text-align: center; font-size: 24px; padding: 0;">
+            <input type="text" maxlength="1" class="otp-input" style="width: 50px; height: 60px; text-align: center; font-size: 24px; padding: 0;">
+            <input type="text" maxlength="1" class="otp-input" style="width: 50px; height: 60px; text-align: center; font-size: 24px; padding: 0;">
+        </div>
+        <button type="submit" class="submit-btn" id="otpVerifyBtn">Verify OTP</button>
+        <div style="text-align: center;"><a href="#" id="resendOtp" style="color: var(--gold-dark); text-decoration: none; font-size: 13px;">Resend OTP</a></div>
+    `;
+    cardFormSide.appendChild(otpForm);
+
+    // Reset Password Form
+    const resetForm = document.createElement('form');
+    resetForm.id = 'resetForm';
+    resetForm.style.display = 'none';
+    resetForm.style.gap = '20px';
+    resetForm.innerHTML = `
+        <div class="input-group">
+            <i class="fa fa-lock"></i>
+            <input type="password" id="newPass" placeholder="New Password" required>
+        </div>
+        <div class="input-group">
+            <i class="fa fa-check-circle"></i>
+            <input type="password" id="confirmNewPass" placeholder="Confirm New Password" required>
+        </div>
+        <button type="submit" class="submit-btn" id="resetSubmitBtn">Update Password</button>
+    `;
+    cardFormSide.appendChild(resetForm);
+
+    forgotBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      loginForm.style.display = 'none';
+      switchAcc.style.display = 'none';
+      regHeader.innerHTML = '<h2>Reset Password</h2><p>Get back into your account</p>';
+      forgotForm.style.display = 'grid';
+    });
+
+    backToLoginBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      forgotForm.style.display = 'none';
+      otpForm.style.display = 'none';
+      resetForm.style.display = 'none';
+      loginForm.style.display = 'grid';
+      switchAcc.style.display = 'block';
+      regHeader.innerHTML = '<h2>Welcome Back</h2><p>Sign in to your exclusive account</p>';
+    });
+
+    forgotForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('forgotSubmitBtn');
+      const contactVal = document.getElementById('forgotContact').value;
+      const isEmail = contactVal.includes('@');
+      
+      btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Processing...';
+      btn.disabled = true;
+      
+      setTimeout(() => {
+        forgotForm.style.display = 'none';
+        regHeader.innerHTML = `<h2>Verify OTP</h2><p>OTP sent to your ${isEmail ? 'email' : 'phone number'}</p>`;
+        otpForm.style.display = 'grid';
+        
+        // Auto-focus first OTP input
+        otpForm.querySelectorAll('input')[0].focus();
+      }, 1500);
+    });
+
+    // Handle OTP Input Auto-Tab
+    const otpInputs = otpForm.querySelectorAll('.otp-input');
+    otpInputs.forEach((input, idx) => {
+        input.addEventListener('keyup', (e) => {
+            if (e.target.value.length === 1 && idx < otpInputs.length - 1) {
+                otpInputs[idx + 1].focus();
+            }
+            if (e.key === 'Backspace' && idx > 0) {
+                otpInputs[idx - 1].focus();
+            }
+        });
+    });
+
+    otpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const enteredOtp = Array.from(otpInputs).map(i => i.value).join('');
+        const btn = document.getElementById('otpVerifyBtn');
+
+        if (enteredOtp === '1234') {
+            btn.innerHTML = '<i class="fa fa-check"></i> Verified';
+            btn.style.background = '#059669';
+            setTimeout(() => {
+                otpForm.style.display = 'none';
+                regHeader.innerHTML = '<h2>New Password</h2><p>Set a strong password for your account</p>';
+                resetForm.style.display = 'grid';
+            }, 1000);
+        } else {
+            alert('Invalid OTP. Please enter 1234.');
+            otpInputs.forEach(i => i.value = '');
+            otpInputs[0].focus();
+        }
+    });
+
+    resetForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const p1 = document.getElementById('newPass').value;
+        const p2 = document.getElementById('confirmNewPass').value;
+        const btn = document.getElementById('resetSubmitBtn');
+
+        if (p1 !== p2) {
+            alert('Passwords do not match!');
+            return;
+        }
+
+        btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Updating...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+            btn.innerHTML = '<i class="fa fa-check"></i> Password Reset!';
+            btn.style.background = '#059669';
+            setTimeout(() => {
+                alert('Success! Your password has been updated. You can now login.');
+                location.reload(); // Reset everything
+            }, 1500);
+        }, 1500);
+    });
+  </script>
+</body>
+</html>

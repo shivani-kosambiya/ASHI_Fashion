@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Wishlist - ASHI Fashion</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <a href="javascript:history.back()" class="back-link">
+        <i class="fa fa-chevron-left"></i> <span>Back</span>
+      </a>
+    </div>
+
+    <div class="logo-container">
+      <a href="../index.html">
+        <iframe src="../ASHI_LOGO/index.html" scrolling="no"></iframe>
+      </a>
+    </div>
+
+    <div class="header-right">
+      <!-- Empty space to balance the header -->
+    </div>
+  </header>
+
+
+  <main class="wishlist-container">
+    <div id="mainWishlistHeader" class="wishlist-header">
+      <h1>Your Favorites</h1>
+      <p>Items you've added to your wishlist</p>
+    </div>
+
+    <div id="wishlistGrid" class="wishlist-grid">
+      <!-- Dynamically populated -->
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div id="emptyState" class="empty-state" style="display: none;">
+      <i class="fa-solid fa-heart"></i>
+      <h2>Your wishlist is empty</h2>
+
+      <p>Seems like you haven't saved anything yet. Start exploring our latest collections!</p>
+      <a href="../WOMEN/index.html" class="btn-shop">CONTINUE SHOPPING</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 ASHI Fashion. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

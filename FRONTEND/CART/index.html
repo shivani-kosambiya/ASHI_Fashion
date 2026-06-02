@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- CART OFFCANVAS COMPONENT -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold" id="cartCanvasLabel">Your Cart</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body" id="cartItems">
+            <!-- Cart items will be injected here by script.js -->
+        </div>
+        <div class="offcanvas-footer p-3 border-top" id="cartFooter">
+            <button class="checkout-btn w-100" onclick="window.top.location.href='../CHECKOUT/index.html'">Checkout</button>
+        </div>
+    </div>
+</body>
+</html>
